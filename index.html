@@ -333,11 +333,26 @@
     text-align: center;
     font-size: 13px;
   }
+  /* بطاقة المنتج داخل نافذة المفضلة */
+  .fav-product-card {
+    display: inline-block;
+    width: 46.5%;
+    vertical-align: top;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    padding: 8px 6px;
+    margin: 6px 1.2%;
+    box-shadow: 0 6px 15px rgba(15, 23, 42, 0.08);
+    position: relative;
+    text-align: center;
+    font-size: 13px;
+  }
   .prod-top-bar { display: table; width: 100%; margin-bottom: 4px; }
   .fav-btn {
     display: table-cell;
     text-align: left;
-    font-size: 14px;
+    font-size: 15px;
     color: #64748b;
     cursor: pointer;
     padding-left: 2px;
@@ -488,6 +503,7 @@
     z-index: 999;
     overflow-y: auto;
     padding-top: 14px;
+    padding-bottom: 30px;
   }
   .cart-item-row {
     background: rgba(255, 255, 255, 0.94);
@@ -739,14 +755,14 @@
   </div>
 </div>
 
-<!-- نافذة المفضلة -->
+<!-- نافذة المفضلة بنفس تصميم المنتجات الرئيسية -->
 <div class="modal-bg" id="favModal" onclick="if(event.target===this) closeFavModal()">
   <div class="glass-box" style="max-width:390px; margin:15px auto;">
     <button class="close-btn" onclick="closeFavModal()">إغلاق ✕</button>
     <div style="font-size:16px; font-weight:bold; color:#0f172a; padding-top:2px;">المنتجات المفضلة ♥</div>
     <div class="clear"></div>
     <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
-    <div id="favListContainer" style="font-size:13px; color:#334155;">لا توجد منتجات في المفضلة حالياً.</div>
+    <div id="favListContainer" style="text-align:center; font-size:0;"></div>
   </div>
 </div>
 
@@ -789,6 +805,12 @@
   var productsData = [];
 
   function loadProductsFromSheet() {
+    var savedFavs = localStorage.getItem("bs_favs");
+    if (savedFavs) {
+      try { favs = JSON.parse(savedFavs); } catch(e) { favs = []; }
+    }
+    document.getElementById("favCount").innerText = favs.length;
+
     fetch(sheetCsvUrl + "&t=" + new Date().getTime())
       .then(function(res) { return res.text(); })
       .then(function(text) {
@@ -811,9 +833,13 @@
           var idx = productsData.length;
           productsData.push({cat: cat, badge: badge, name: name, oldPrice: oldPrice, price: price, desc: desc, img: img});
 
+          var isLiked = (favs.indexOf(name) !== -1);
+          var heartClass = isLiked ? "fav-btn liked" : "fav-btn";
+          var heartChar = isLiked ? "&#9829;" : "&#9825;";
+
           html += '<div class="product-card" data-cat="' + cat + '" data-name="' + name + '" data-badge="' + badge + '">';
           html += '  <div class="prod-top-bar">';
-          html += '    <button class="fav-btn" onclick="toggleFav(this,' + idx + ')">&#9825;</button>';
+          html += '    <button class="' + heartClass + '" onclick="toggleFav(this,' + idx + ')">' + heartChar + '</button>';
           html += '    <div class="prod-discount-cell">';
           if (badge) html += '<span class="ribbon">' + badge + '</span>';
           html += '    </div>';
@@ -850,6 +876,7 @@
 
   function addToCart(idx) {
     var p = productsData[idx];
+    if (!p) return;
     var found = false;
     for (var i = 0; i < cart.length; i++) {
       if (cart[i].name === p.name) {
@@ -919,22 +946,76 @@
       el.innerHTML = "&#9825;";
       showToast("تمت الإزالة من المفضلة");
     }
+    localStorage.setItem("bs_favs", JSON.stringify(favs));
     document.getElementById("favCount").innerText = favs.length;
+  }
+
+  function removeFavFromModal(name) {
+    var fIdx = favs.indexOf(name);
+    if (fIdx !== -1) {
+      favs.splice(fIdx, 1);
+      localStorage.setItem("bs_favs", JSON.stringify(favs));
+      document.getElementById("favCount").innerText = favs.length;
+      // تحديث شكل القلب في الواجهة الرئيسية أيضاً
+      var cards = document.getElementsByClassName("product-card");
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute("data-name") === name) {
+          var btn = cards[i].querySelector(".fav-btn");
+          if (btn) {
+            btn.classList.remove("liked");
+            btn.innerHTML = "&#9825;";
+          }
+        }
+      }
+      renderFavModalList();
+      showToast("تمت الإزالة من المفضلة");
+    }
   }
 
   function openFavModal() {
     setActiveTab("tabFav");
+    renderFavModalList();
+    document.getElementById("favModal").style.display = "block";
+  }
+
+  function renderFavModalList() {
     var box = document.getElementById("favListContainer");
     if (favs.length === 0) {
-      box.innerHTML = "<div style='padding:10px; text-align:center;'>لم تقم بإضافة أي منتج للمفضلة بعد.</div>";
-    } else {
-      var html = "";
-      for (var i = 0; i < favs.length; i++) {
-        html += "<div class='cart-item-row'>♥ <b>" + favs[i] + "</b></div>";
+      box.innerHTML = "<div style='padding:15px; text-align:center; font-size:13px; color:#475569;'>لم تقم بإضافة أي منتج للمفضلة بعد.</div>";
+      return;
+    }
+
+    var html = "";
+    var foundAny = false;
+    for (var i = 0; i < productsData.length; i++) {
+      var p = productsData[i];
+      if (favs.indexOf(p.name) !== -1) {
+        foundAny = true;
+        html += '<div class="fav-product-card">';
+        html += '  <div class="prod-top-bar">';
+        html += '    <button class="fav-btn liked" onclick="removeFavFromModal(\'' + p.name.replace(/'/g, "\\'") + '\')" title="إزالة من المفضلة">&#9829;</button>';
+        html += '    <div class="prod-discount-cell">';
+        if (p.badge) html += '<span class="ribbon">' + p.badge + '</span>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '  <div class="product-img-box" onclick="closeFavModal(); showDetails(' + i + ');">';
+        html += '    <img src="' + p.img + '" class="product-img" alt="' + p.name + '">';
+        html += '  </div>';
+        html += '  <div class="product-title" onclick="closeFavModal(); showDetails(' + i + ');">' + p.name + '</div>';
+        html += '  <div class="price-box">';
+        html += '    <span class="product-price">' + p.price.toLocaleString() + ' د.ع</span>';
+        if (p.oldPrice > 0) html += ' <span class="old-price">' + p.oldPrice.toLocaleString() + '</span>';
+        html += '  </div>';
+        html += '  <button class="add-btn" onclick="addToCart(' + i + ')">أضف للسلة &#128722;</button>';
+        html += '</div>';
       }
+    }
+
+    if (!foundAny) {
+      box.innerHTML = "<div style='padding:15px; text-align:center; font-size:13px; color:#475569;'>جاري مزامنة المفضلة...</div>";
+    } else {
       box.innerHTML = html;
     }
-    document.getElementById("favModal").style.display = "block";
   }
 
   function closeFavModal() { document.getElementById("favModal").style.display = "none"; }
