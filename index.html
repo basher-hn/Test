@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BASHIR STORY - متجر بشير</title>
+<title>BASHIR STORE - متجر بشير</title>
 <style>
   * {
     box-sizing: border-box;
@@ -14,97 +14,145 @@
   body {
     margin: 0;
     padding: 0;
-    background: linear-gradient(155deg, #e8edf3 0%, #f8fafc 45%, #d6dee8 100%);
+    background: linear-gradient(155deg, #dce4ee 0%, #f8fafc 45%, #cbd5e1 100%);
     background-attachment: fixed;
     color: #0f172a;
     text-align: right;
-    padding-bottom: 85px;
+    padding-bottom: 90px;
   }
   .mobile-wrapper {
     max-width: 420px;
     margin: 0 auto;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(241, 245, 249, 0.58) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.65) 100%);
     min-height: 100vh;
-    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
     border-left: 1px solid #ffffff;
     border-right: 1px solid #ffffff;
     position: relative;
   }
   .glass-box {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.72));
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.78));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid #ffffff;
+    border-bottom: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 8px;
     margin: 6px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 2px 3px #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08), inset 0 2px 3px #ffffff;
   }
 
-  /* الهيدر العلوي */
+  /* الهيدر الملكي العلوي */
   .top-header {
     display: table;
     width: calc(100% - 12px);
     padding: 8px;
     margin: 6px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.8) 100%);
+    border: 1px solid #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07), inset 0 2px 2px #ffffff;
   }
   .header-cell { display: table-cell; vertical-align: middle; }
-  .header-left { width: 25%; text-align: left; }
-  .header-center { width: 50%; text-align: center; cursor: pointer; }
-  .header-right { width: 25%; text-align: right; }
+  .header-left { width: 22%; text-align: left; }
+  .header-center { width: 56%; text-align: center; cursor: pointer; }
+  .header-right { width: 22%; text-align: right; }
 
   .icon-btn {
     display: inline-block;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     line-height: 36px;
     text-align: center;
     border-radius: 6px;
-    background: linear-gradient(145deg, #ffffff, #e2e8f0);
+    background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
     border: 1px solid #ffffff;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07), inset 0 1px 2px #ffffff;
+    border-bottom: 1px solid #94a3b8;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.1), inset 0 1px 2px #ffffff;
     color: #0f172a;
     font-size: 16px;
     cursor: pointer;
     position: relative;
   }
-  .icon-btn:active { box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.2); }
+  .icon-btn:active {
+    box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.25);
+    transform: translateY(1px);
+  }
 
   .cart-count-pill {
     position: absolute;
-    top: -4px;
-    right: -4px;
-    background: #0f172a;
+    top: -5px;
+    right: -5px;
+    background: linear-gradient(180deg, #1e293b 0%, #020617 100%);
     color: #ffffff;
     font-size: 10px;
     font-weight: bold;
     border-radius: 50%;
-    width: 17px;
-    height: 17px;
-    line-height: 17px;
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
     text-align: center;
-    border: 1px solid #ffffff;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
   }
-  .brand-table { display: inline-table; vertical-align: middle; }
-  .brand-crown-cell { display: table-cell; vertical-align: middle; padding-left: 5px; }
-  .brand-crown-cell svg { width: 34px; height: 26px; filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25)); }
-  .brand-text-cell { display: table-cell; vertical-align: middle; text-align: right; }
-  .brand-en { font-size: 13px; font-weight: bold; color: #0f172a; letter-spacing: 0.5px; line-height: 1.1; }
-  .brand-ar { font-size: 14px; font-weight: bold; color: #334155; }
 
-  /* شريط البحث */
+  .brand-wrapper {
+    display: inline-block;
+    text-align: center;
+  }
+  .brand-crown-box {
+    display: block;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .brand-crown-box svg {
+    width: 34px;
+    height: 22px;
+    filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.28));
+  }
+  .brand-en {
+    font-size: 13px;
+    font-weight: bold;
+    color: #0f172a;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    text-shadow: 0 1px 0 #ffffff;
+  }
+  .brand-ar {
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+    margin-top: 1px;
+  }
+
+  /* شريط البحث الزجاجي المحفور */
   .search-wrap {
-    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(241,245,249,0.88));
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(241,245,249,0.9));
     border: 1px solid #ffffff;
+    border-bottom: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 8px;
     margin: 6px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 2px 4px rgba(148, 163, 184, 0.16);
+    box-shadow: 0 6px 15px rgba(15, 23, 42, 0.06), inset 0 2px 5px rgba(148, 163, 184, 0.2);
     display: table;
     width: calc(100% - 12px);
   }
-  .search-cell-input { display: table-cell; vertical-align: middle; width: 90%; }
-  .search-cell-icon { display: table-cell; vertical-align: middle; width: 10%; text-align: left; color: #64748b; font-size: 15px; cursor: pointer; }
+  .search-cell-input { display: table-cell; vertical-align: middle; width: 88%; }
+  .search-cell-icon {
+    display: table-cell;
+    vertical-align: middle;
+    width: 12%;
+    text-align: center;
+    color: #0f172a;
+    font-size: 14px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+    border-radius: 6px;
+    padding: 4px;
+    border: 1px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+  }
   .search-input, .modal-input {
     width: 100%;
     border: none;
@@ -117,24 +165,26 @@
     user-select: text;
   }
   .modal-input {
-    background: #ffffff;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 8px;
     margin: 6px 0;
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.05);
   }
 
-  /* بانر العروض المتحرك التلقائي من كوكل شيت */
+  /* بانر العروض VIP السينمائي */
   .dynamic-hero-banner {
-    background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 48%, #cbd5e1 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 45%, #cbd5e1 100%);
     border: 1px solid #ffffff;
+    border-bottom: 1.5px solid #94a3b8;
     border-radius: 6px;
     padding: 8px;
     margin: 6px;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.11), inset 0 2px 3px #ffffff;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14), inset 0 2px 4px #ffffff;
     position: relative;
     overflow: hidden;
-    min-height: 128px;
+    min-height: 136px;
   }
   .hero-slide-table {
     display: table;
@@ -146,42 +196,46 @@
     width: 44%;
     vertical-align: middle;
     text-align: center;
-    padding: 4px;
+    padding: 2px;
   }
   .hero-stage-box {
-    background: radial-gradient(circle, #ffffff 0%, #e2e8f0 85%);
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
     border: 1px solid #ffffff;
+    border-bottom: 1px solid #94a3b8;
     border-radius: 6px;
     padding: 8px;
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
-    height: 105px;
-    line-height: 88px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14), inset 0 2px 4px #ffffff;
+    height: 112px;
+    line-height: 94px;
     overflow: hidden;
+    position: relative;
   }
   .hero-stage-box img {
-    max-width: 88px;
-    max-height: 88px;
+    max-width: 92px;
+    max-height: 92px;
     vertical-align: middle;
     object-fit: contain;
     mix-blend-mode: multiply;
+    filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.18));
   }
   .hero-info-col {
     display: table-cell;
     width: 56%;
     vertical-align: middle;
     text-align: right;
-    padding-right: 6px;
+    padding-right: 8px;
   }
   .hero-discount-pill {
     display: inline-block;
-    background: #dc2626;
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
     color: #ffffff;
     font-size: 10.5px;
     font-weight: bold;
+    border: 1px solid #fca5a5;
     border-radius: 6px;
-    padding: 3px 8px;
-    margin-bottom: 5px;
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    padding: 3px 9px;
+    margin-bottom: 6px;
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.3), inset 0 1px 1px rgba(255,255,255,0.4);
   }
   .hero-offer-title {
     font-size: 15px;
@@ -189,44 +243,52 @@
     color: #0f172a;
     margin: 0 0 4px 0;
     line-height: 1.3;
+    text-shadow: 0 1px 0 #ffffff;
   }
   .hero-offer-sub {
-    font-size: 11px;
-    color: #475569;
-    margin: 0 0 8px 0;
-    line-height: 1.3;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #334155;
+    margin: 0 0 9px 0;
+    line-height: 1.4;
   }
   .btn-dark-3d {
     display: inline-block;
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    background: linear-gradient(180deg, #334155 0%, #0f172a 55%, #020617 100%);
     color: #ffffff;
     border: 1px solid #475569;
+    border-bottom: 1px solid #000000;
     border-radius: 6px;
     padding: 8px 18px;
     font-size: 12px;
     font-weight: bold;
     text-decoration: none;
-    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.25), inset 0 1px 1px rgba(255,255,255,0.25);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.32), inset 0 1px 1px rgba(255,255,255,0.3);
     cursor: pointer;
   }
-  .btn-dark-3d:active { background: #020617; }
+  .btn-dark-3d:active {
+    background: #020617;
+    transform: translateY(1px);
+  }
 
   /* نقاط السلايدر التفاعلية */
-  .dots-row { text-align: center; margin: 4px 0; }
+  .dots-row { text-align: center; margin: 5px 0; }
   .dot-item {
     display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 6px;
     background: #cbd5e1;
+    border: 1px solid #ffffff;
     margin: 0 3px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1);
+    transition: all 0.25s ease;
   }
   .dot-item.active {
-    width: 18px;
-    border-radius: 4px;
-    background: #0f172a;
+    width: 22px;
+    background: linear-gradient(90deg, #334155, #0f172a);
+    box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
   }
 
   /* شريط التصنيفات */
@@ -243,32 +305,49 @@
     background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
     color: #1e293b;
     border: 1px solid #ffffff;
+    border-bottom: 1px solid #94a3b8;
     border-radius: 6px;
     padding: 8px 14px;
     margin: 6px 3px;
     font-size: 13px;
     font-weight: bold;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08), inset 0 1px 2px #ffffff;
     cursor: pointer;
   }
   .cat-pill.active {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    background: linear-gradient(180deg, #334155 0%, #0f172a 60%, #020617 100%);
     color: #ffffff;
-    border: 1px solid #334155;
-    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.22);
+    border: 1px solid #475569;
+    border-bottom: 1px solid #000000;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28), inset 0 1px 1px rgba(255,255,255,0.25);
   }
 
   /* رأس قسم الأكثر مبيعاً */
   .section-header-row {
     display: table;
     width: calc(100% - 12px);
-    padding: 8px 8px 2px 8px;
+    padding: 8px 8px 4px 8px;
     margin: 6px 6px 0 6px;
   }
-  .sec-left-link { display: table-cell; text-align: left; font-size: 12px; font-weight: bold; color: #475569; cursor: pointer; }
-  .sec-right-title { display: table-cell; text-align: right; font-size: 15px; font-weight: bold; color: #0f172a; }
+  .sec-left-link {
+    display: table-cell;
+    text-align: left;
+    font-size: 12px;
+    font-weight: bold;
+    color: #334155;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .sec-right-title {
+    display: table-cell;
+    text-align: right;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0f172a;
+    text-shadow: 0 1px 0 #ffffff;
+  }
 
-  /* شبكة المنتجات الثنائية مع الأزرار الداكنة والخصم والسعر القديم */
+  /* شبكة المنتجات الكريستالية 3D */
   .products-grid {
     text-align: center;
     padding: 0 2px;
@@ -278,62 +357,77 @@
     display: inline-block;
     width: 46.5%;
     vertical-align: top;
-    background: linear-gradient(160deg, rgba(255,255,255,0.96) 0%, rgba(241,245,249,0.78) 100%);
+    background: linear-gradient(160deg, rgba(255,255,255,0.98) 0%, rgba(241,245,249,0.85) 60%, rgba(226,232,240,0.9) 100%);
     border: 1px solid #ffffff;
+    border-bottom: 1.5px solid #94a3b8;
     border-radius: 6px;
     padding: 8px;
     margin: 6px 1.2%;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07), inset 0 2px 3px #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1), inset 0 2px 3px #ffffff;
     position: relative;
     text-align: center;
     font-size: 13px;
   }
-  .card-top-bar { display: table; width: 100%; margin-bottom: 4px; }
+  .card-top-bar { display: table; width: 100%; margin-bottom: 5px; }
   .discount-cell { display: table-cell; text-align: left; vertical-align: middle; }
   .ribbon {
     display: inline-block;
-    background: #dc2626;
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
     color: #ffffff;
     font-size: 10px;
     font-weight: bold;
+    border: 1px solid #fca5a5;
     border-radius: 6px;
     padding: 3px 7px;
-    box-shadow: 0 2px 5px rgba(220, 38, 38, 0.22);
+    box-shadow: 0 3px 7px rgba(185, 28, 28, 0.28), inset 0 1px 1px rgba(255,255,255,0.35);
   }
   .fav-cell { display: table-cell; text-align: right; vertical-align: middle; }
   .fav-btn {
     display: inline-block;
     width: 28px;
     height: 28px;
-    line-height: 28px;
+    line-height: 26px;
     text-align: center;
-    border-radius: 50%;
+    border-radius: 6px;
     background: linear-gradient(145deg, #ffffff, #e2e8f0);
     border: 1px solid #ffffff;
+    border-bottom: 1px solid #94a3b8;
     color: #64748b;
     font-size: 14px;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 3px 7px rgba(15, 23, 42, 0.1), inset 0 1px 1px #ffffff;
     padding: 0;
   }
-  .fav-btn.liked { color: #ef4444; }
+  .fav-btn.liked {
+    color: #dc2626;
+    background: linear-gradient(145deg, #fff1f2, #ffe4e6);
+    border-bottom-color: #fda4af;
+  }
 
   .product-img-box {
     width: 100%;
-    height: 105px;
-    background: radial-gradient(circle, #ffffff 0%, #f1f5f9 100%);
+    height: 110px;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
+    border: 1px solid #ffffff;
+    border-bottom: 1px solid #cbd5e1;
     border-radius: 6px;
     margin-bottom: 6px;
     text-align: center;
     cursor: pointer;
     overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
   }
   .product-img {
-    width: 88px;
-    height: 88px;
-    margin-top: 8px;
+    width: 90px;
+    height: 90px;
+    margin-top: 9px;
     object-fit: contain;
     mix-blend-mode: multiply;
+    filter: drop-shadow(0 5px 7px rgba(15, 23, 42, 0.15));
+    transition: transform 0.25s ease;
+  }
+  .product-card:active .product-img {
+    transform: scale(1.05);
   }
   .product-title {
     font-weight: bold;
@@ -345,7 +439,13 @@
     overflow: hidden;
     cursor: pointer;
   }
-  .price-box { margin: 4px 0 8px 0; }
+  .price-box {
+    background: rgba(241, 245, 249, 0.8);
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    padding: 4px;
+    margin: 4px 0 8px 0;
+  }
   .old-price {
     display: block;
     font-size: 11px;
@@ -362,20 +462,24 @@
   .add-btn {
     display: block;
     width: 100%;
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    background: linear-gradient(180deg, #334155 0%, #0f172a 55%, #020617 100%);
     color: #ffffff;
-    border: 1px solid #334155;
+    border: 1px solid #475569;
+    border-bottom: 1px solid #000000;
     border-radius: 6px;
     padding: 8px;
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2), inset 0 1px 1px rgba(255,255,255,0.2);
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.25), inset 0 1px 1px rgba(255,255,255,0.28);
   }
-  .add-btn:active { background: #020617; }
+  .add-btn:active {
+    background: #020617;
+    transform: translateY(1px);
+  }
   .clear { clear: both; }
 
-  /* الشريط السفلي */
+  /* الشريط السفلي الزجاجي الفخم */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -383,18 +487,18 @@
     right: 0;
     max-width: 420px;
     margin: 0 auto;
-    background: rgba(248, 250, 252, 0.95);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid #ffffff;
-    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 232, 240, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1.5px solid #ffffff;
+    box-shadow: 0 -8px 25px rgba(15, 23, 42, 0.12);
     text-align: center;
     padding: 6px 0;
     z-index: 99;
   }
   .nav-item {
     display: inline-block;
-    width: 18.8%;
+    width: 18.6%;
     vertical-align: middle;
     text-align: center;
     color: #64748b;
@@ -402,22 +506,32 @@
     font-weight: bold;
     cursor: pointer;
     position: relative;
+    padding: 4px 0;
+    border-radius: 6px;
   }
-  .nav-item.active { color: #0f172a; }
-  .nav-icon { display: block; font-size: 18px; margin-bottom: 2px; }
+  .nav-item.active {
+    color: #0f172a;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    border: 1px solid #ffffff;
+    border-bottom: 1px solid #94a3b8;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+  }
+  .nav-icon { display: block; font-size: 17px; margin-bottom: 2px; }
   .nav-badge {
     position: absolute;
-    top: -2px;
-    right: 16px;
-    background: #0f172a;
+    top: 0;
+    right: 14px;
+    background: linear-gradient(180deg, #1e293b 0%, #020617 100%);
     color: #ffffff;
     font-size: 9px;
     font-weight: bold;
+    border: 1px solid #ffffff;
     border-radius: 50%;
-    width: 15px;
-    height: 15px;
-    line-height: 15px;
+    width: 16px;
+    height: 16px;
+    line-height: 14px;
     text-align: center;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.3);
   }
 
   /* القائمة الجانبية والنوافذ المنبثقة */
@@ -425,22 +539,25 @@
     display: none;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(15, 23, 42, 0.5);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
     z-index: 1050;
   }
   .side-menu-panel {
-    width: 260px;
+    width: 265px;
     height: 100%;
     background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%);
+    border-left: 1px solid #ffffff;
     padding: 8px;
     text-align: right;
     overflow-y: auto;
+    box-shadow: 10px 0 30px rgba(15, 23, 42, 0.2);
   }
   .side-link {
     display: block;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid #ffffff;
+    border-bottom: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 10px 8px;
     margin: 6px;
@@ -449,49 +566,75 @@
     color: #0f172a;
     text-decoration: none;
     cursor: pointer;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
   }
   .modal-bg {
     display: none;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 999;
     overflow-y: auto;
     padding-top: 14px;
     padding-bottom: 30px;
   }
   .cart-item-row {
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid #cbd5e1;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #ffffff;
+    border-bottom: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 8px;
     margin: 6px 0;
     font-size: 13px;
     color: #1e293b;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
   }
   .qty-btn {
-    background: #e2e8f0;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
     color: #0f172a;
     border: 1px solid #94a3b8;
     border-radius: 6px;
-    padding: 2px 8px;
+    padding: 2px 9px;
     font-weight: bold;
     margin: 0 4px;
     cursor: pointer;
   }
-  .del-btn { float: left; background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .close-btn { float: left; background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .del-btn {
+    float: left;
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+    color: #fff;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .close-btn {
+    float: left;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+  }
   .order-btn {
     background: linear-gradient(180deg, #25d366 0%, #128c7e 100%);
     color: #ffffff;
     font-weight: bold;
     font-size: 14px;
-    border: none;
+    border: 1px solid #86efac;
+    border-bottom: 1px solid #065f46;
     border-radius: 6px;
     padding: 10px;
     cursor: pointer;
+    box-shadow: 0 6px 15px rgba(18, 140, 126, 0.3);
   }
   #toast-msg {
     display: none;
@@ -499,15 +642,17 @@
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.95);
+    background: linear-gradient(180deg, #1e293b 0%, #020617 100%);
     color: #ffffff;
+    border: 1px solid #475569;
     border-radius: 6px;
-    padding: 8px 16px;
+    padding: 8px 18px;
     margin: 6px;
     font-size: 12px;
     font-weight: bold;
     z-index: 1200;
     white-space: nowrap;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
   }
 </style>
 </head>
@@ -519,7 +664,7 @@
 <div class="side-menu-overlay" id="side-menu" onclick="if(event.target===this) toggleSideMenu()">
   <div class="side-menu-panel">
     <button class="close-btn" onclick="toggleSideMenu()">✕</button>
-    <div style="font-size:15px; font-weight:bold; color:#0f172a; padding:6px;">BASHIR STORY</div>
+    <div style="font-size:14px; font-weight:bold; color:#0f172a; padding:6px; letter-spacing:1px;">BASHIR STORE</div>
     <div class="clear"></div>
     <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
     <div class="side-link" onclick="resetAllFilters(); toggleSideMenu();">&#8962; الرئيسية (عرض الكل)</div>
@@ -527,13 +672,13 @@
     <div class="side-link" onclick="toggleSideMenu(); openFavModal();">&#9829; المفضلة</div>
     <div class="side-link" onclick="toggleSideMenu(); openCart();">&#128722; سلة التسوق</div>
     <div class="side-link" onclick="toggleSideMenu(); openProfileModal();">&#128100; حسابي وعنوان التوصيل</div>
-    <a href="https://wa.me/9647708000240" target="_blank" class="side-link" style="background:#ecfdf5; color:#065f46;">&#127911; تواصل معنا (واتساب)</a>
+    <a href="https://wa.me/9647708000240" target="_blank" class="side-link" style="background:linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); color:#065f46; border-bottom-color:#6ee7b7;">&#127911; تواصل معنا (واتساب)</a>
   </div>
 </div>
 
 <div class="mobile-wrapper">
 
-  <!-- الهيدر العلوي -->
+  <!-- الهيدر الملكي العلوي -->
   <div class="top-header">
     <div class="header-cell header-left">
       <span class="icon-btn" onclick="openCart()">
@@ -542,26 +687,26 @@
       </span>
     </div>
     <div class="header-cell header-center" onclick="resetAllFilters()">
-      <div class="brand-table">
-        <div class="brand-crown-cell">
+      <div class="brand-wrapper">
+        <div class="brand-crown-box">
           <svg viewBox="0 0 64 40" fill="none">
             <defs>
-              <linearGradient id="silverCrown" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="platinumCrown" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="50%" stop-color="#94a3b8"/>
-                <stop offset="100%" stop-color="#334155"/>
+                <stop offset="45%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#1e293b"/>
               </linearGradient>
             </defs>
-            <path d="M6 34L2 12L18 22L32 6L46 22L62 12L58 34H6Z" fill="url(#silverCrown)" stroke="#0f172a" stroke-width="2"/>
-            <circle cx="32" cy="4" r="3" fill="#ffffff" stroke="#0f172a"/>
-            <circle cx="2" cy="10" r="2.5" fill="#ffffff" stroke="#0f172a"/>
-            <circle cx="62" cy="10" r="2.5" fill="#ffffff" stroke="#0f172a"/>
+            <path d="M6 34L2 12L18 22L32 6L46 22L62 12L58 34H6Z" fill="url(#platinumCrown)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="6" y="31" width="52" height="4" rx="1" fill="#0f172a"/>
+            <circle cx="32" cy="4" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="2" cy="10" r="2.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="62" cy="10" r="2.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="32" cy="23" r="2.5" fill="#0f172a"/>
           </svg>
         </div>
-        <div class="brand-text-cell">
-          <div class="brand-en">BASHIR STORY</div>
-          <div class="brand-ar">متجر بشير</div>
-        </div>
+        <div class="brand-en">BASHIR STORE</div>
+        <div class="brand-ar">متجر بشير</div>
       </div>
     </div>
     <div class="header-cell header-right">
@@ -579,8 +724,8 @@
 
   <!-- بانر العروض المتحرك تلقائياً والمربوط بكوكل شيت -->
   <div class="dynamic-hero-banner" id="heroBannerContainer">
-    <div style="text-align:center; padding:35px 8px; font-size:13px; color:#475569; font-weight:bold;">
-      جاري تحميل أحدث العروض...
+    <div style="text-align:center; padding:38px 8px; font-size:13px; color:#334155; font-weight:bold;">
+      جاري تحميل أحدث عروض VIP...
     </div>
   </div>
 
@@ -643,8 +788,8 @@
     <div style="font-size:15px; font-weight:bold; color:#0f172a; padding-top:2px; text-align:right;">تفاصيل المنتج</div>
     <div class="clear"></div>
     <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
-    <div style="background:#f8fafc; border-radius:6px; padding:12px; border:1px solid #ffffff; margin:6px 0;">
-      <img id="detImg" src="" style="height:130px; object-fit:contain; mix-blend-mode:multiply;" alt="صورة المنتج">
+    <div style="background:radial-gradient(circle, #ffffff 0%, #e2e8f0 100%); border-radius:6px; padding:12px; border:1px solid #ffffff; border-bottom:1px solid #cbd5e1; margin:6px 0;">
+      <img id="detImg" src="" style="height:135px; object-fit:contain; mix-blend-mode:multiply; filter:drop-shadow(0 6px 10px rgba(15,23,42,0.18));" alt="صورة المنتج">
     </div>
     <div id="detTitle" style="font-size:17px; font-weight:bold; color:#0f172a; margin:8px 0;"></div>
     <div id="detDesc" style="font-size:13px; color:#475569; margin:8px 0; line-height:1.5;"></div>
@@ -669,11 +814,11 @@
 <div class="modal-bg" id="cartModal" onclick="if(event.target===this) closeCart()">
   <div class="glass-box" style="max-width:390px; margin:15px auto;">
     <button class="close-btn" onclick="closeCart()">إغلاق ✕</button>
-    <div style="font-size:16px; font-weight:bold; color:#0f172a; padding-top:2px;">سلة مشتريات BASHIR STORY</div>
+    <div style="font-size:15px; font-weight:bold; color:#0f172a; padding-top:2px;">سلة مشتريات BASHIR STORE</div>
     <div class="clear"></div>
     <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
     <div id="cartItemsList"></div>
-    <div id="cartTotalText" style="font-weight:bold; color:#0f172a; margin:10px 0; font-size:15px; background:#e2e8f0; padding:8px; border-radius:6px; text-align:center;"></div>
+    <div id="cartTotalText" style="font-weight:bold; color:#0f172a; margin:10px 0; font-size:15px; background:linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); border:1px solid #ffffff; border-bottom:1px solid #94a3b8; padding:8px; border-radius:6px; text-align:center;"></div>
     <input type="text" class="modal-input" id="custName" placeholder="اسم الزبون الكامل">
     <input type="text" class="modal-input" id="custAddress" placeholder="المحافظة / المنطقة / أقرب نقطة دالة">
     <input type="tel" class="modal-input" id="custPhone" placeholder="رقم الهاتف (077XXXXXXXX)">
@@ -735,7 +880,6 @@
           var img = cols[6].trim();
           if (!name) continue;
 
-          // إذا كان القسم في الجدول مكتوب banner أو عرض يضاف للسلايدر المتحرك
           if (cat.toLowerCase() === "banner" || cat === "عرض") {
             bannerSlides.push({
               badge: badge || "عرض حصري",
@@ -751,12 +895,15 @@
           var idx = productsData.length;
           productsData.push({cat: cat, badge: badge, name: name, oldPrice: oldPrice, price: price, desc: desc, img: img});
 
-          // حفظ المنتجات التي تحتوي على خصم كاحتياط للسلايدر إذا لم يتم إضافة صفوف banner
           if (badge !== "") {
+            var formattedSub = price.toLocaleString() + " د.ع";
+            if (oldPrice > 0) {
+              formattedSub += " (بدلاً من " + oldPrice.toLocaleString() + " د.ع)";
+            }
             fallbackOffers.push({
               badge: badge,
               title: name,
-              desc: price.toLocaleString() + " د.ع" + (oldPrice > 0 ? " (بدلاً من " + oldPrice.toLocaleString() + ")" : ""),
+              desc: formattedSub,
               img: img,
               price: price,
               productIdx: idx
@@ -790,7 +937,6 @@
 
         document.getElementById("productsList").innerHTML = html || "<div class='glass-box' style='font-size:14px;'>لا توجد منتجات في الجدول حالياً</div>";
 
-        // تهيئة السلايدر المتحرك التلقائي
         if (bannerSlides.length === 0) {
           bannerSlides = fallbackOffers.slice(0, 5);
         }
@@ -801,13 +947,12 @@
       });
   }
 
-  // دوال السلايدر المتحرك تلقائياً
   function initHeroSlider() {
     var container = document.getElementById("heroBannerContainer");
     var dotsBox = document.getElementById("heroDotsContainer");
 
     if (bannerSlides.length === 0) {
-      container.innerHTML = '<div style="text-align:center; padding:20px;"><div class="hero-offer-title">عروض حصرية لفترة محدودة</div><button class="btn-dark-3d" onclick="filterBadgeOnly()">تسوق الآن</button></div>';
+      container.innerHTML = '<div style="text-align:center; padding:22px;"><div class="hero-offer-title">عروض VIP حصرية لفترة محدودة</div><button class="btn-dark-3d" onclick="filterBadgeOnly()">تسوق الآن</button></div>';
       dotsBox.innerHTML = "";
       return;
     }
@@ -1062,7 +1207,7 @@
     localStorage.setItem("bs_phone", phone);
 
     var total = 0;
-    var msg = "مرحباً، طلب جديد من متجر BASHIR STORY:%0A%0A";
+    var msg = "مرحباً، طلب جديد من متجر BASHIR STORE:%0A%0A";
     msg += "👤 الاسم: " + name + "%0A";
     msg += "📍 العنوان: " + address + "%0A";
     msg += "📱 الهاتف: " + phone + "%0A";
